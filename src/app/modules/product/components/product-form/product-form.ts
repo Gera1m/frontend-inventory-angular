@@ -7,6 +7,8 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { Inject } from '@angular/core';
 import { MatDialogModule, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatSelectModule } from '@angular/material/select';
+import { CategoryService } from '../../../shared/services/category';
 
 @Component({
   selector: 'app-product-form',
@@ -17,19 +19,23 @@ import { MatDialogModule, MatDialogRef, MAT_DIALOG_DATA } from '@angular/materia
     MatFormFieldModule,
     MatInputModule,
     MatButtonModule,
-    MatDialogModule
+    MatDialogModule,
+    MatSelectModule
   ],
   templateUrl: './product-form.html',
   styleUrl: './product-form.css'
 })
 export class ProductForm {
 
+  imagePreview: string = ''; 
+  categories: any[] = [];
   productForm: FormGroup;
 
   constructor(
     private fb: FormBuilder,
     private dialogRef: MatDialogRef<ProductForm>,
-    @Inject(MAT_DIALOG_DATA) public data:any
+    @Inject(MAT_DIALOG_DATA) public data:any,
+    private categoryService: CategoryService
   ) {
 
     this.productForm = this.fb.group({
@@ -41,6 +47,8 @@ export class ProductForm {
         id: ['', Validators.required]
       })
     });
+
+    this.getCategories();
 
     if(this.data){
 
@@ -59,15 +67,40 @@ export class ProductForm {
   }
 
   save() {
-
     if(this.productForm.valid){
       this.dialogRef.close(this.productForm.value);
     }
-
   }
 
   close(){
     this.dialogRef.close();
+  }
+
+  getCategories() {
+  this.categoryService.getCategories()
+    .subscribe((data:any) => {
+
+      if(data.metadata[0].code === "00"){
+        this.categories = data.categoryResponse.category;
+      }
+
+    }, (error:any) => {
+      console.log("Error al cargar categorías", error);
+    });
+  }
+
+  onFileSelected(event: any) {
+    const file = event.target.files[0];
+      if(file){
+      const reader = new FileReader();
+      reader.onload = () => {
+        this.imagePreview = reader.result as string;
+        this.productForm.patchValue({
+          picture: this.imagePreview
+        });
+      };
+      reader.readAsDataURL(file);
+    }
   }
 
 }

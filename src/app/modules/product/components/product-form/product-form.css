@@ -1,0 +1,30 @@
+.full-width {
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.file-container {
+    margin-bottom: 15px;
+}
+
+.file-container label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.preview-container {
+    display: flex;
+    justify-content: center;
+    margin: 15px 0;
+}
+
+.preview-img {
+    max-width: 140px;
+    max-height: 140px;
+    object-fit: contain;
+}
+
+.form-actions {
+    margin-top: 10px;
+}

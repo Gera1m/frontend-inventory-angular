@@ -61,7 +61,7 @@
                 <ng-container matColumnDef="picture">
                     <th mat-header-cell *matHeaderCellDef>Imagen</th>
                     <td mat-cell *matCellDef="let element">
-                        {{ element.picture }}
+                        <img [src]="element.picture" width="80">
                     </td>
                 </ng-container>
 
